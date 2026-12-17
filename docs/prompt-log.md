@@ -41,3 +41,8 @@ Running log of requests and outcomes in this project.
 ### Create .github/workflows/ci.yml
 - GitHub Actions workflow: checkout, setup-java 17 (temurin, maven cache), `docker compose -f app/docker-compose.yml up -d`, readiness poll on `/api/v3/pet/findByStatus?status=available` (up to 60s), `mvn test`, compose down (`if: always()`).
 - Triggers on push to main and pull requests.
+
+### Fix API test workflow directory and Java compiler configuration
+- Removed the nonexistent `api-tests` working directory and corrected Surefire report upload path to the repository-root `target/surefire-reports/`.
+- Added `maven-compiler-plugin` 3.13.0 with Java 17 release configuration so Maven can compile the test sources.
+- Verified end to end with Petstore running: 3 tests passed, 0 failures, 0 errors, 0 skipped.
