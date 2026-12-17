@@ -37,3 +37,7 @@ Running log of requests and outcomes in this project.
 
 ### Update AGENTS.md to add prompt-log rule
 - Added convention: log every completed request in `docs/prompt-log.md` (date, request summary, changes made, verification results).
+
+### Create .github/workflows/ci.yml
+- GitHub Actions workflow: checkout, setup-java 17 (temurin, maven cache), `docker compose -f app/docker-compose.yml up -d`, readiness poll on `/api/v3/pet/findByStatus?status=available` (up to 60s), `mvn test`, compose down (`if: always()`).
+- Triggers on push to main and pull requests.
