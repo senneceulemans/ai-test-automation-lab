@@ -1,0 +1,6 @@
+services:
+  petstore:
+    image: swaggerapi/petstore3:unstable
+    container_name: petstore
+    ports:
+      - "8080:8080"
